@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINANCE // GRAPHICAL INDICATOR</title>
+    <!-- Google Fonts: Space Grotesk for Headings, JetBrains Mono for Numbers & UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <!-- Background Grid Pattern -->
+    <div class="grid-background"></div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Left Sidebar: Controls & Inputs -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h1>METRIC_FINANCE</h1>
+                <span class="sub-logo">// v1.0.0</span>
+            </div>
+
+            <div class="sidebar-scroll">
+                <!-- Starting Parameters -->
+                <section class="control-group">
+                    <h2 class="group-title">INITIAL STATE</h2>
+                    <div class="input-row">
+                        <label for="initial-balance">Starting Cash (₹)</label>
+                        <input type="number" id="initial-balance" value="50000" step="5000" placeholder="0">
+                    </div>
+                </section>
+
+                <!-- Active Month Manager -->
+                <section class="control-group">
+                    <div class="group-header">
+                        <h2 class="group-title">ACTIVE MONTH: <span id="active-month-name">JUNE 2026</span></h2>
+                    </div>
+
+                    <!-- Income Section -->
+                    <div class="sub-section">
+                        <div class="sub-section-header">
+                            <h3>INCOME SOURCES</h3>
+                            <button type="button" class="btn-add" id="btn-add-income">+ ADD</button>
+                        </div>
+                        <div class="dynamic-list" id="income-list">
+                            <!-- Dynamic inputs loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div class="sub-section">
+                        <div class="sub-section-header">
+                            <h3>EXPENSES</h3>
+                            <button type="button" class="btn-add" id="btn-add-expense">+ ADD</button>
+                        </div>
+                        <div class="dynamic-list" id="expense-list">
+                            <!-- Dynamic inputs loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Active Month Summary -->
+                    <div class="month-totals">
+                        <div class="total-row">
+                            <span>TOTAL INCOME:</span>
+                            <span id="active-total-income" class="mono text-blue">₹0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>TOTAL EXPENSES:</span>
+                            <span id="active-total-expenses" class="mono text-red">₹0</span>
+                        </div>
+                        <div class="total-row highlight">
+                            <span>NET SAVING:</span>
+                            <span id="active-net-saving" class="mono text-purple">₹0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prediction Settings -->
+                <section class="control-group">
+                    <h2 class="group-title">FORECAST ENGINE</h2>
+                    <div class="input-row">
+                        <label for="prediction-months">Forecast Period</label>
+                        <div class="range-container">
+                            <input type="range" id="prediction-months" min="1" max="24" value="6">
+                            <span id="prediction-months-val" class="mono">6m</span>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <label for="trend-method">Trend Basis</label>
+                        <select id="trend-method">
+                            <option value="current">Latest Month's Rate</option>
+                            <option value="avg-3">3-Month Rolling Avg</option>
+                            <option value="avg-all" selected>All History Avg</option>
+                        </select>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>REAL_TIME_SYNC: ACTIVE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace: Graph + Timeline -->
+        <main class="main-content">
+            <!-- Top Dashboard Stats -->
+            <header class="stats-banner glass-panel">
+                <div class="stat-box">
+                    <span class="stat-label">STARTING BALANCE</span>
+                    <span class="stat-value mono" id="stat-start-balance">₹50.0k</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">CURRENT IN-HAND</span>
+                    <span class="stat-value mono text-blue" id="stat-current-balance">₹115.0k</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">PROJECTED (END OF TERM)</span>
+                    <span class="stat-value mono text-purple" id="stat-projected-balance">₹245.0k</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">MILESTONES REACHED</span>
+                    <span class="stat-value mono" id="stat-milestones">1 LAKH</span>
+                </div>
+            </header>
+
+            <!-- Graph Area (~80% height in CSS layout) -->
+            <div class="graph-card glass-panel">
+                <div class="graph-header">
+                    <div class="graph-title-group">
+                        <h2>CUMULATIVE SAVINGS OVERVIEW</h2>
+                        <span class="graph-subtitle">// SOLID = HISTORICAL, DASHED = PROJECTED, BLIPS = LAKH MILESTONES</span>
+                    </div>
+                    <div class="graph-legend">
+                        <span class="legend-item"><span class="legend-dot actual"></span>Actual</span>
+                        <span class="legend-item"><span class="legend-dot project"></span>Projected</span>
+                        <span class="legend-item"><span class="legend-dot milestone"></span>Lakh Milestone</span>
+                    </div>
+                </div>
+                
+                <!-- The SVG Chart Workspace -->
+                <div class="svg-container" id="svg-container">
+                    <svg id="chart-svg" width="100%" height="100%">
+                        <!-- Dynamically populated by app.js -->
+                    </svg>
+                    <!-- Floating Tooltip -->
+                    <div id="chart-tooltip" class="tooltip glass-panel" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Horizontal Months Timeline -->
+            <div class="timeline-container glass-panel">
+                <div class="timeline-header">
+                    <h3>TIMELINE MANAGEMENT</h3>
+                    <button type="button" class="btn-action" id="btn-add-month">+ ADD MONTH</button>
+                </div>
+                <div class="timeline-scroll-area" id="timeline-list">
+                    <!-- Dynamic Month Cards loaded here -->
+                </div>
+            </div>
+        </main>
+        
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
